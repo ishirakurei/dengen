@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="studio.ishira.dengen" android:versionCode="1000001" android:versionName="0.1">
+  <uses-sdk android:minSdkVersion="33" android:targetSdkVersion="34"/>
+  <uses-feature android:name="android.hardware.type.watch"/>
+  <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
+  <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+  <uses-permission android:name="android.permission.VIBRATE"/>
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
+  <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+  <application android:label="Dengen" android:icon="@mipmap/icon" android:theme="@style/App" android:allowBackup="false">
+    <uses-library android:name="com.google.android.wearable" android:required="false"/>
+    <meta-data android:name="com.google.android.wearable.standalone" android:value="true"/>
+    <activity android:name=".SetupActivity" android:exported="true">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+    </activity>
+    <activity android:name=".ChargeActivity" android:exported="false" android:theme="@style/Full" android:launchMode="singleTask" android:screenOrientation="locked" android:taskAffinity="" android:excludeFromRecents="true" android:showWhenLocked="true" android:turnScreenOn="true" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode"/>
+    <receiver android:name=".StartReceiver" android:exported="false">
+      <intent-filter><action android:name="android.intent.action.BOOT_COMPLETED"/><action android:name="android.intent.action.MY_PACKAGE_REPLACED"/></intent-filter>
+    </receiver>
+    <service android:name=".ChargeService" android:exported="false" android:foregroundServiceType="specialUse">
+      <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Waits for the charger so the charging display can be shown when power is connected"/>
+    </service>
+  </application>
+</manifest>

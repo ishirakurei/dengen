@@ -1,0 +1,10 @@
+# built apps go in Releases, never in the code
+*.apk
+*.idsig
+# signing keys must never be uploaded
+*.keystore
+*.jks
+*.p12
+*.pem
+keystore.properties
+.DS_Store
