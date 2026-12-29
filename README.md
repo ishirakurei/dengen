@@ -37,9 +37,11 @@ Watches have no setting that lets an app open by itself. You can allow it with o
 
 ## Support
 
-Dengen is free. If you like it, you can leave a tip:
+Dengen is free, with no ads. If you enjoy it on your desk or nightstand, a tip helps ishira Studio make more like it.
 
-**[ko-fi.com/ishirastudio](https://ko-fi.com/ishirastudio)**
+[![Leave a tip on Ko-fi](docs/kofi.svg)](https://ko-fi.com/ishirastudio)
+
+[ko-fi.com/ishirastudio](https://ko-fi.com/ishirastudio)
 
 ## Privacy
 
