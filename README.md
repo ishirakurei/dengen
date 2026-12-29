@@ -19,19 +19,21 @@ Brightness is shown in nits on the devices it has been measured on (Pixel 9 Pro 
 
 ## Phone (Android 12 or newer)
 
-1. Install the app and open Dengen.
-2. Tap **Turn on in Android settings** and choose Dengen as the screen saver.
+1. On the phone, open the [latest release](../../releases/latest) and download **Dengen-phone**. Open the file to install it. Android asks you to allow installs from your browser the first time.
+2. Open Dengen, tap **Turn on in Android settings** and choose Dengen as the screen saver.
 3. Charge the phone and let the screen turn off. Touch the screen to close it.
 
 **Android Auto:** Android blocks screen savers while Android Auto is connected. Tap **Turn on for Android Auto** in Dengen and allow it to display over other apps. It then opens when the phone is charging and locked in the car.
 
+If Android shows that permission as **Disabled**, which it does for apps downloaded outside Google Play: tap it once and close the message, open **App info** for Dengen, tap the three dots at the top, choose **Allow restricted settings**, then try again.
+
 ## Watch (Wear OS 4 or newer)
 
-1. Install the app and open Dengen.
-2. Tap **Turn on** under "When charging" and allow notifications.
+1. Download **Dengen-watch** from the [latest release](../../releases/latest) to a computer and install it with adb, see [Full setup with adb](docs/ADB.md). A watch can't install a downloaded file by itself.
+2. Open Dengen on the watch, tap **Turn on** under "When charging" and allow notifications.
 3. When the watch charges, tap the alert to open the screen. Tap the screen to make it bright again.
 
-Watches have no setting that lets an app open by itself. You can allow it once from a computer, see [Full setup with adb](docs/ADB.md).
+Watches have no setting that lets an app open by itself. You can allow it with one more adb command, which is in the same guide.
 
 ## Support
 
@@ -52,10 +54,10 @@ phone/build.sh
 watch/build.sh
 ```
 
-These make test copies signed with Android's debug key.
+These make test copies signed with Android's debug key. `release.sh` makes the signed copies and needs the private key, which is not in this project.
 
 ## Status
 
-Early test version: phone 0.2, watch 0.1. The Android Auto part has been tested with a pretend connection, not yet in a car.
+Early test version, 0.2. Tested on a Pixel 9 Pro XL and a Pixel Watch 4 with simulated charging, and on emulated Android 12 and 17 phones. The Android Auto part has only been tested with a pretend connection, not yet in a car. It has not been tried on Samsung or other brands.
 
 © 2026 ishira Studio. All rights reserved.

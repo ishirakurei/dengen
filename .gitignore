@@ -8,3 +8,4 @@
 *.pem
 keystore.properties
 .DS_Store
+release/

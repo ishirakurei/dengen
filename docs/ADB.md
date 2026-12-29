@@ -1,6 +1,6 @@
 # Full setup with adb
 
-Dengen works without a computer. adb is only needed for one thing: letting the **watch** app open by itself. On the phone, everything can be turned on in the app, and the commands below are a shortcut.
+The **phone** app works without a computer; the phone commands below are only a shortcut. The **watch** needs adb twice: to install the app, and to let it open by itself.
 
 adb is Google's tool for sending commands to an Android device from a computer.
 
@@ -47,7 +47,7 @@ Then open Dengen on the phone, scroll down and tap **Turn on for Android Auto**.
 
 It opens when all three are true: Android Auto is connected, the phone is charging, and the phone is locked or its screen turns off. Touch the screen or unplug to close it.
 
-You can do this without adb too: tap **Turn on for Android Auto** and allow the permission on the page that opens.
+You can do this without adb too: tap **Turn on for Android Auto** and allow the permission on the page that opens. If it says Disabled, the app shows what to do.
 
 ### Try it without a car
 
@@ -82,6 +82,14 @@ adb pair ADDRESS:PORT
 
 ```
 adb connect ADDRESS:PORT
+```
+
+### Install Dengen
+
+Download **Dengen-watch** from the latest release, put it in the folder you opened the terminal in, then:
+
+```
+adb install Dengen-watch-0.2.apk
 ```
 
 ### Let Dengen open by itself

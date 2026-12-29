@@ -3,7 +3,7 @@ import android.app.Activity; import android.content.*; import android.content.re
 /** The settings page: which design, how bright, when it dims, a try-out, and the way to Android's own switch. */
 public class SetupActivity extends Activity {
     static final int AMB = PhoneView.AMB, RED = PhoneView.RED, LIME = PhoneView.LIME, INK = 0xFFF2EFF7, SOFT = 0xFFABA4B8, TRACK = 0xFF3A2A12, EDGE = 0xFF4A4453;
-    LinearLayout box; Prefs s; final LinearLayout[] cards = new LinearLayout[2]; final TextView[] uses = new TextView[2], names = new TextView[2]; TextView state, carState; Button carB;
+    LinearLayout box; Prefs s; final LinearLayout[] cards = new LinearLayout[2]; final TextView[] uses = new TextView[2], names = new TextView[2]; TextView state, carState; Button carB, carHelp;
     int px(float d) { return Math.round(d * getResources().getDisplayMetrics().density); }
     TextView words(String t, int size, int col, boolean strong) { TextView v = new TextView(this); v.setText(t); v.setTextSize(size); v.setTextColor(col); if (strong) v.setTypeface(Typeface.create("sans-serif-medium", 0)); return v; }
     void add(View v, int top) { LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, -2); p.topMargin = px(top); box.addView(v, p); }
@@ -56,11 +56,11 @@ public class SetupActivity extends Activity {
         int now = 0; for (int i = 0; i < Prefs.AFTER.length; i++) if (Prefs.AFTER[i] == s.after()) now = i;
         slider("Dim after", "From 5 seconds to 5 minutes, or never", Prefs.AFTER.length - 1, now, 20, i -> Prefs.afterLabel(Prefs.AFTER[i]), i -> s.s.edit().putInt("after", Prefs.AFTER[i]).apply(), null);
         add(button("Try it now", true, AMB, v -> startActivity(new Intent(this, ShowActivity.class))), 32); add(button("Turn on in Android settings", false, LIME, v -> settings()), 14); state = words("", 14, SOFT, false); state.setGravity(Gravity.CENTER); add(state, 16);
-        head("Android Auto", 32); add(words("Android blocks screen savers while Android Auto is connected. Turn this on to show Dengen on the locked phone in the car too.", 14, SOFT, false), 8); carB = button("", false, LIME, v -> car()); add(carB, 16); carState = words("", 14, SOFT, false); carState.setGravity(Gravity.CENTER); add(carState, 12);
+        head("Android Auto", 32); add(words("Android blocks screen savers while Android Auto is connected. Turn this on to show Dengen on the locked phone in the car too.", 14, SOFT, false), 8); carB = button("", false, LIME, v -> car()); add(carB, 16); carState = words("", 14, SOFT, false); carState.setGravity(Gravity.CENTER); add(carState, 12); carHelp = button("Open App info", false, AMB, v -> { try { startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName()))); } catch (ActivityNotFoundException e) { settings(); } }); add(carHelp, 14);
     }
     @Override protected void onResume() { super.onResume(); String t = "Opens by itself when the phone charges with the screen off."; Boolean on = on(); state.setText(on == null ? t : on ? "It's on.\n" + t : "Not on yet. In Android's screen saver settings, choose Dengen."); state.setTextColor(Boolean.TRUE.equals(on) ? LIME : SOFT); carMarks(); CarService.sync(this); }
     void carMarks() { boolean on = s.car(), ok = Settings.canDrawOverlays(this); carB.setText(!on ? "Turn on for Android Auto" : ok ? "Turn off for Android Auto" : "Allow display over other apps");
-        carState.setText(!on ? "Off" : ok ? "It's on. Opens when the phone is charging and locked in the car." : "One step left: allow Dengen to display over other apps."); carState.setTextColor(on && ok ? LIME : SOFT); }
+        carState.setText(!on ? "Off" : ok ? "It's on. Opens when the phone is charging and locked in the car." : "One step left: allow Dengen to display over other apps.\n\nIf Android says Disabled, tap it once, then open App info below, tap the three dots at the top and choose Allow restricted settings. Then try again."); carHelp.setVisibility(on && !ok ? View.VISIBLE : View.GONE); carState.setTextColor(on && ok ? LIME : SOFT); }
     void car() { boolean ok = Settings.canDrawOverlays(this), on = !(s.car() && ok); s.s.edit().putBoolean("car", on).apply(); carMarks(); CarService.sync(this);
         if (on && !ok) try { startActivity(new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:" + getPackageName()))); } catch (ActivityNotFoundException e) { settings(); } }
     /** whether Android's screen saver is switched on and set to us; null when this phone doesn't say */
