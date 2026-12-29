@@ -6,7 +6,7 @@ import Network
     struct Sky: Codable { var t: Double, code: Int, days: [Day], at: Double }; struct Day: Codable { var d: String, hi: Double, lo: Double, code: Int }
     struct City: Codable { var name: String, lat: Double, lon: Double }
     var city: City? { get { DEF.data(forKey: "city").flatMap { try? JSONDecoder().decode(City.self, from: $0) } } set { DEF.set(try? JSONEncoder().encode(newValue), forKey: "city"); w = nil; DEF.removeObject(forKey: "sky"); wAt = 0; weather() } }
-    let demo = CommandLine.arguments.firstIndex(of: "--check").map { CommandLine.arguments[$0 + 1] }, net = NWPathMonitor()
+    let demo = CommandLine.arguments.firstIndex(of: "--check").map { CommandLine.arguments[$0 + 1] }, sample = CommandLine.arguments.contains("--sample"), net = NWPathMonitor()      // sample: made-up apps and weather for pictures
     private var was: [pid_t: UInt64] = [:], wasAt = 0.0, names: [pid_t: String] = [:], tb = mach_timebase_info_data_t()
     init() { mach_timebase_info(&tb); if let d = DEF.data(forKey: "sky") { w = try? JSONDecoder().decode(Sky.self, from: d) }
         net.pathUpdateHandler = { p in MainActor.assumeIsolated { let n = p.status == .satisfied; if n && !R.online { R.wAt = 0 }; R.online = n } }; net.start(queue: .main) }
@@ -15,6 +15,7 @@ import Network
     typealias Resp = @convention(c) (pid_t) -> pid_t; static let resp = dlsym(UnsafeMutableRawPointer(bitPattern: -2), "responsibility_get_pid_responsible_for_pid").map { unsafeBitCast($0, to: Resp.self) }
     /** processor time per app since the last look, helpers counted with the app they belong to; 1 = one core fully busy, as in Activity Monitor */
     func readApps() {
+        if sample { apps = [("Safari", 0.24), ("Music", 0.11), ("Mail", 0.06), ("Notes", 0.02)]; return }
         var ids = [pid_t](repeating: 0, count: 4096); let n = Int(proc_listallpids(&ids, Int32(ids.count * 4))), now = ProcessInfo.processInfo.systemUptime; var cur: [pid_t: UInt64] = [:], sum: [String: Double] = [:]
         for p in ids.prefix(max(0, n)) where p > 0 { var r = rusage_info_v0(); let ok = withUnsafeMutablePointer(to: &r) { $0.withMemoryRebound(to: rusage_info_t?.self, capacity: 1) { proc_pid_rusage(p, RUSAGE_INFO_V0, $0) } }; guard ok == 0 else { continue }; let t = r.ri_user_time + r.ri_system_time; cur[p] = t
             if let o = was[p], t > o, now > wasAt { let v = Double(t - o) * Double(tb.numer) / Double(tb.denom) / 1e9 / (now - wasAt); if v > 0.001 { sum[name(p), default: 0] += v } } }
@@ -32,7 +33,7 @@ import Network
     func find(_ s: String) async -> [City] { var q = URLComponents(string: "https://geocoding-api.open-meteo.com/v1/search")!; q.queryItems = [URLQueryItem(name: "name", value: s), URLQueryItem(name: "count", value: "8"), URLQueryItem(name: "language", value: s.allSatisfy { $0.isASCII } ? "en" : "zh")]
         guard let j = try? await get(q.url!), let r = j["results"] as? [[String: Any]] else { return [] }; return r.compactMap { x in guard let n = x["name"] as? String, let a = x["latitude"] as? Double, let o = x["longitude"] as? Double else { return nil }; return City(name: [n, x["admin1"] as? String, x["country"] as? String].compactMap { $0 }.joined(separator: ", "), lat: a, lon: o) } }
     /** old readings are not shown as if they were current */
-    var fresh: Sky? { guard let s = w, Date().timeIntervalSince1970 - s.at < 6 * 3600 else { return nil }; return s }
+    var fresh: Sky? { if sample { let f = DateFormatter(); f.dateFormat = "yyyy-MM-dd"; f.locale = Locale(identifier: "en_US_POSIX"); return Sky(t: 18, code: 2, days: [(21, 12), (22, 13), (19, 11), (17, 10), (20, 12)].enumerated().map { Day(d: f.string(from: Date(timeIntervalSinceNow: Double($0) * 86400)), hi: $1.0, lo: $1.1, code: 2) }, at: 0) }; guard let s = w, Date().timeIntervalSince1970 - s.at < 6 * 3600 else { return nil }; return s }
     static func say(_ c: Int) -> String { switch c { case 0: "快晴"; case 1: "晴"; case 2: "晴時々曇"; case 3: "曇"; case 45, 48: "霧"; case 51...57: "霧雨"; case 65: "大雨"; case 61...64: "雨"; case 66, 67: "氷雨"; case 75: "大雪"; case 71...77: "雪"; case 80...82: "俄雨"; case 85, 86: "俄雪"; case 95...99: "雷雨"; default: "不明" } }
 }
 extension Pen {

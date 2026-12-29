@@ -1,6 +1,6 @@
 # Dengen
 
-A charging screen for Android phones and Wear OS watches. Dengen (電源) is Japanese for "power source".
+A charging screen for Android phones and Wear OS watches, and a desktop for Macs. Dengen (電源) is Japanese for "power source".
 
 It shows the battery level with decimals, the time left until full, and the clock, in glowing segment digits on true black. It starts bright, then dims so it can stay on all night.
 
@@ -8,7 +8,9 @@ It shows the battery level with decimals, the time left until full, and the cloc
 
 ![Dengen on a watch](docs/watch.png)
 
-## What you can change
+![Dengen on a Mac](docs/mac.png)
+
+## What you can change on the phone and watch
 
 - **When plugged in:** how bright it is at first. **Auto** follows the light in the room, or pick a fixed level yourself
 - **After dimming:** how bright it stays. **Auto** or a fixed level, the same way
@@ -35,6 +37,25 @@ If Android shows that permission as **Disabled**, which it does for apps downloa
 
 Watches have no setting that lets an app open by itself. You can allow it with one more adb command, which is in the same guide.
 
+## Mac (macOS 14.4 or newer)
+
+Dengen for Mac puts the clock, battery ring, system status, weather, uptime and busiest apps on your desktop. It also has a screen saver, a low battery warning and a small control panel.
+
+1. Download **Dengen-mac-0.1.zip** from the [Mac test release](../../releases/tag/mac-v0.1), open it, and move **Dengen** to your Applications folder.
+2. Open Dengen. macOS says it can't check the app, because it isn't registered with Apple. Close that message.
+3. Open **System Settings > Privacy & Security**, scroll down, click **Open Anyway** next to Dengen, and confirm.
+4. Dengen asks for a city for the weather. You can skip this.
+
+Click the bolt icon in the menu bar, or press **Control + Option + D**, for the control panel. Right-click the icon for the settings:
+
+- **Black background:** covers your wallpaper with black. Turn it off to see your own wallpaper
+- **Open at login**
+- **Screen saver** and how long to wait before it starts. It needs to be shorter than the time your Mac takes to turn the screen off
+- **Low battery alert:** a full-screen warning at 10%
+- **Right side panels** and **Weather city**
+
+To remove it, turn off **Open at login**, quit Dengen and move it to the Trash.
+
 ## Support
 
 Dengen is free, with no ads. If you enjoy it on your desk or nightstand, a tip helps ishira Studio make more like it.
@@ -45,7 +66,9 @@ Dengen is free, with no ads. If you enjoy it on your desk or nightstand, a tip h
 
 ## Privacy
 
-Dengen has no internet permission. It collects nothing and sends nothing.
+**Phone and watch:** Dengen has no internet permission. It collects nothing and sends nothing.
+
+**Mac:** Dengen collects nothing. If you choose a weather city, it sends the city name you search for, and then that city's position, to [open-meteo.com](https://open-meteo.com) to get the weather. Without a city it sends nothing.
 
 ## Building
 
@@ -56,10 +79,14 @@ phone/build.sh
 watch/build.sh
 ```
 
-These make test copies signed with Android's debug key. `release.sh` makes the signed copies and needs the private key, which is not in this project.
+For the Mac app you only need Apple's command line tools: `mac/build.sh`
+
+The phone and watch scripts make test copies signed with Android's debug key. `release.sh` makes the signed copies and needs the private key, which is not in this project.
 
 ## Status
 
-Early test version, 0.4. The charging screens and Auto dimming were tested on a Pixel 9 Pro XL and a Pixel Watch 4 with simulated charging. The Android Auto part has only been tested with a pretend connection, not yet in a car. It has not been tried on Samsung or other brands.
+**Phone and watch:** early test version, 0.4. The charging screens and Auto dimming were tested on a Pixel 9 Pro XL and a Pixel Watch 4 with simulated charging. The Android Auto part has only been tested with a pretend connection, not yet in a car. It has not been tried on Samsung or other brands.
+
+**Mac:** first test version, 0.1. Tested on one Apple silicon MacBook. It is built for Intel Macs too, but has not been tried on one, or on older versions of macOS.
 
 © 2026 ishira Studio. All rights reserved.
