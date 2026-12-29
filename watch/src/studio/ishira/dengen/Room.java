@@ -2,7 +2,8 @@ package studio.ishira.dengen;
 import android.content.Context; import android.hardware.*; import android.os.*; import java.util.function.Consumer;
 /** Follows the room's light, like the always-on display: the darker the room, the darker the screen. Changes are slow and in small steps, so nothing jumps. */
 class Room implements SensorEventListener {
-    static final float[] LUX = {0, 1, 5, 20, 60, 200, 600}, NITS = {2, 2, 4, 8, 14, 28, 50};
+    static final float[] LUX = {0, 1, 10, 50, 240}, NITS = {2, 2, 8, 12, 50};
+    // measured on a Pixel 9 Pro XL: its always-on display uses 2 nits in the dark, 10 in a dim room, 50 from about 240 lux
     static final long STEP = 100, UP = 1500, DOWN = 5000;      // the light has to stay changed this long before the screen follows
     final SensorManager m; final Sensor sensor; final Handler h = new Handler(Looper.getMainLooper()); final Consumer<Float> light;
     float lux = -1, now, top, goal = -1, asked = -1; long since; boolean on;
