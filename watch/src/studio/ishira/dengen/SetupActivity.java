@@ -26,7 +26,11 @@ public class SetupActivity extends Activity {
         for (int i = 0; i < 2; i++) { int d = i * 2 - 1; b[i] = button(i == 0 ? "\u2212" : "+", 20, false, AMB, x -> go.accept(d)); b[i].setContentDescription(name + (i == 0 ? ", less" : ", more")); }
         r.addView(b[0], new LinearLayout.LayoutParams(px(48), px(48))); r.addView(v, new LinearLayout.LayoutParams(0, -2, 1)); r.addView(b[1], new LinearLayout.LayoutParams(px(48), px(48))); add(r, 4); go.accept(0);
     }
-    void bright(String name, boolean dim) { stepper(name, Prefs.steps(dim), s.amount(dim), Prefs::label, n -> { s.amount(dim, n); sample(s.light(dim)); }); }
+    void bright(String name, boolean dim) {
+        int[] all = Prefs.steps(dim); if (dim && !Room.has(this)) all = java.util.Arrays.copyOfRange(all, 1, all.length);      // no light sensor, no Auto
+        stepper(name, all, s.amount(dim), Prefs::label, n -> { s.amount(dim, n); if (n == 0) { h.removeCallbacksAndMessages(null); light(WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE); } else sample(s.light(dim)); });
+        if (dim && all[0] == 0) add(words("Auto follows the light in the room", 13, SOFT, false), 4);
+    }
     boolean mayTell() { return checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED; }
     boolean opens() { return android.provider.Settings.canDrawOverlays(this); }
     void set(boolean on) { s.s.edit().putBoolean("auto", on).apply(); Intent i = new Intent(this, ChargeService.class); if (on) startForegroundService(i); else stopService(i); show(); }

@@ -11,7 +11,7 @@ It shows the battery level with decimals, the time left until full, and the cloc
 ## What you can change
 
 - **When plugged in:** how bright it is at first
-- **After dimming:** how bright it stays while charging
+- **After dimming:** **Auto** follows the light in the room, or pick a fixed level yourself
 - **Dim after:** 5 seconds to 5 minutes, or never
 - **Panels or Ring:** two designs, on the phone only
 

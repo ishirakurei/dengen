@@ -10,6 +10,11 @@ class Prefs {
     boolean ring() { return s.getBoolean("ring", false); }
     /** also open while Android Auto is connected */
     boolean car() { return s.getBoolean("car", false); }
+    /** dim to the room's light instead of a fixed level */
+    boolean room() { return s.getBoolean("room", false); }
+    /** nits to window brightness and back; phones that weren't measured are treated as 1000 nits at the top */
+    static float ofNits(float n) { return Math.max(0, Math.min(1, (n - 2) / (known() ? scale() : 1000))); }
+    float fullNits() { return light(false) * (known() ? scale() : 1000) + 2; }
     int after() { return s.getInt("after", 5); }
     /** slider position, 0 to 1 */
     float at(boolean dim) { return s.getFloat((dim ? "dim" : "full") + (known() ? "Nits" : "Pct"), known() ? (dim ? 0 : place(100, false)) : dim ? place(1, true) : place(55, false)); }

@@ -43,6 +43,18 @@ public class SetupActivity extends Activity {
         }); add(b, 0); add(words(note, 14, SOFT, false), 0);
     }
     void bright(String name, String note, boolean dim, int top) { slider(name, note, 100, Math.round(s.at(dim) * 100), top, i -> Prefs.label(i / 100f, dim), i -> s.set(dim, i / 100f), i -> Prefs.value(i / 100f, dim)); }
+    final Button[] pick = new Button[2]; TextView roomNote; int from, to;
+    /** Auto follows the room's light; Manual keeps the slider's level */
+    void dimming() {
+        LinearLayout r = new LinearLayout(this); TextView t = words("After dimming", 18, INK, false); r.setGravity(Gravity.CENTER_VERTICAL); r.addView(t, new LinearLayout.LayoutParams(0, -2, 1));
+        for (int i = 0; i < 2; i++) { boolean auto = i == 0; pick[i] = button(auto ? "Auto" : "Manual", false, AMB, v -> { s.s.edit().putBoolean("room", auto).apply(); picks(); }); pick[i].setTextSize(16); pick[i].setMinHeight(px(48)); pick[i].setMinimumHeight(px(48)); LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-2, -2); p.leftMargin = px(8); r.addView(pick[i], p); }
+        boolean can = Room.has(this); if (can) add(r, 20); roomNote = words("Follows the light in the room, like the always-on display", 14, SOFT, false); if (can) add(roomNote, 8);
+        from = box.getChildCount(); bright(can ? "Level" : "After dimming", "How bright it stays while charging", true, can ? 12 : 20); to = box.getChildCount(); if (can) picks();
+    }
+    void picks() {
+        boolean room = s.room(); roomNote.setVisibility(room ? View.VISIBLE : View.GONE); for (int i = from; i < to; i++) box.getChildAt(i).setVisibility(room ? View.GONE : View.VISIBLE);
+        for (int i = 0; i < 2; i++) { boolean on = room == (i == 0); GradientDrawable g = new GradientDrawable(); g.setColor(on ? AMB : 0xFF000000); g.setStroke(px(1.5f), on ? AMB : EDGE); pick[i].setBackground(new RippleDrawable(ColorStateList.valueOf(0x44FFFFFF), g, null)); pick[i].setTextColor(on ? 0xFF1A0F00 : INK); pick[i].setSelected(on); }
+    }
     Button button(String t, boolean solid, int col, View.OnClickListener l) {
         Button b = new Button(this); b.setText(t); b.setAllCaps(false); b.setTextSize(18); b.setTypeface(Typeface.create("sans-serif-medium", 0)); b.setTextColor(solid ? 0xFF1A0F00 : col); GradientDrawable g = new GradientDrawable(); if (solid) g.setColor(col); else { g.setColor(0xFF000000); g.setStroke(px(2), col); }
         b.setBackground(new RippleDrawable(ColorStateList.valueOf(0x44FFFFFF), g, null)); b.setStateListAnimator(null); b.setMinHeight(px(56)); b.setOnClickListener(l); return b;
@@ -52,7 +64,7 @@ public class SetupActivity extends Activity {
         ScrollView sv = new ScrollView(this); sv.setBackgroundColor(0xFF000000); sv.setClipToPadding(false); sv.addView(mid); setContentView(sv); getWindow().setDecorFitsSystemWindows(false);
         sv.setOnApplyWindowInsetsListener((v, i) -> { Insets n = i.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout()); v.setPadding(n.left, n.top + px(20), n.right, n.bottom + px(24)); return i; });
         add(new Title(), 0); head("Charging screen", 24); LinearLayout r = new LinearLayout(this); LinearLayout.LayoutParams a = new LinearLayout.LayoutParams(0, -2, 1), b = new LinearLayout.LayoutParams(0, -2, 1); b.leftMargin = px(16); r.addView(card(0, "Panels", R.drawable.thumb_panels), a); r.addView(card(1, "Ring", R.drawable.thumb_ring), b); add(r, 14); marks();
-        head("Brightness", 28); bright("When plugged in", "How bright it is at first", false, 12); bright("After dimming", "How bright it stays while charging", true, 20);
+        head("Brightness", 28); bright("When plugged in", "How bright it is at first", false, 12); dimming();
         int now = 0; for (int i = 0; i < Prefs.AFTER.length; i++) if (Prefs.AFTER[i] == s.after()) now = i;
         slider("Dim after", "From 5 seconds to 5 minutes, or never", Prefs.AFTER.length - 1, now, 20, i -> Prefs.afterLabel(Prefs.AFTER[i]), i -> s.s.edit().putInt("after", Prefs.AFTER[i]).apply(), null);
         add(button("Try it now", true, AMB, v -> startActivity(new Intent(this, ShowActivity.class))), 32); add(button("Turn on in Android settings", false, LIME, v -> settings()), 14); state = words("", 14, SOFT, false); state.setGravity(Gravity.CENTER); add(state, 16);
