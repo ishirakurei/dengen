@@ -89,7 +89,7 @@ adb connect ADDRESS:PORT
 Download **Dengen-watch** from the latest release, put it in the folder you opened the terminal in, then:
 
 ```
-adb install Dengen-watch-0.2.apk
+adb install Dengen-watch-0.3.apk
 ```
 
 ### Let Dengen open by itself
