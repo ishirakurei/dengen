@@ -9,3 +9,7 @@
 keystore.properties
 .DS_Store
 release/
+# the built Mac app
+mac/build/
+*.app
+*.zip
