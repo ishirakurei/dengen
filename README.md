@@ -10,8 +10,8 @@ It shows the battery level with decimals, the time left until full, and the cloc
 
 ## What you can change
 
-- **When plugged in:** how bright it is at first
-- **After dimming:** **Auto** follows the light in the room, or pick a fixed level yourself
+- **When plugged in:** how bright it is at first. **Auto** follows the light in the room, or pick a fixed level yourself
+- **After dimming:** how bright it stays. **Auto** or a fixed level, the same way
 - **Dim after:** 5 seconds to 5 minutes, or never
 - **Panels or Ring:** two designs, on the phone only
 
@@ -60,6 +60,6 @@ These make test copies signed with Android's debug key. `release.sh` makes the s
 
 ## Status
 
-Early test version, 0.3. The charging screens and Auto dimming were tested on a Pixel 9 Pro XL and a Pixel Watch 4 with simulated charging. The Android Auto part has only been tested with a pretend connection, not yet in a car. It has not been tried on Samsung or other brands.
+Early test version, 0.4. The charging screens and Auto dimming were tested on a Pixel 9 Pro XL and a Pixel Watch 4 with simulated charging. The Android Auto part has only been tested with a pretend connection, not yet in a car. It has not been tried on Samsung or other brands.
 
 © 2026 ishira Studio. All rights reserved.

@@ -43,17 +43,18 @@ public class SetupActivity extends Activity {
         }); add(b, 0); add(words(note, 14, SOFT, false), 0);
     }
     void bright(String name, String note, boolean dim, int top) { slider(name, note, 100, Math.round(s.at(dim) * 100), top, i -> Prefs.label(i / 100f, dim), i -> s.set(dim, i / 100f), i -> Prefs.value(i / 100f, dim)); }
-    final Button[] pick = new Button[2]; TextView roomNote; int from, to;
+    final Button[][] pick = new Button[2][2]; final TextView[] roomNote = new TextView[2]; final int[] from = new int[2], to = new int[2];
     /** Auto follows the room's light; Manual keeps the slider's level */
-    void dimming() {
-        LinearLayout r = new LinearLayout(this); TextView t = words("After dimming", 18, INK, false); r.setGravity(Gravity.CENTER_VERTICAL); r.addView(t, new LinearLayout.LayoutParams(0, -2, 1));
-        for (int i = 0; i < 2; i++) { boolean auto = i == 0; pick[i] = button(auto ? "Auto" : "Manual", false, AMB, v -> { s.s.edit().putBoolean("room", auto).apply(); picks(); }); pick[i].setTextSize(16); pick[i].setMinHeight(px(48)); pick[i].setMinimumHeight(px(48)); LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-2, -2); p.leftMargin = px(8); r.addView(pick[i], p); }
-        boolean can = Room.has(this); if (can) add(r, 20); roomNote = words("Follows the light in the room, like the always-on display", 14, SOFT, false); if (can) add(roomNote, 8);
-        from = box.getChildCount(); bright(can ? "Level" : "After dimming", "How bright it stays while charging", true, can ? 12 : 20); to = box.getChildCount(); if (can) picks();
+    void level(boolean dim, String name, String autoNote, String note, int top) {
+        int k = dim ? 1 : 0; if (!Room.has(this)) { bright(name, note, dim, top); return; }      // no light sensor, no Auto
+        LinearLayout r = new LinearLayout(this); TextView t = words(name, 18, INK, false); r.setGravity(Gravity.CENTER_VERTICAL); r.addView(t, new LinearLayout.LayoutParams(0, -2, 1));
+        for (int i = 0; i < 2; i++) { boolean auto = i == 0; Button b = pick[k][i] = button(auto ? "Auto" : "Manual", false, AMB, v -> { s.room(dim, auto); picks(dim); }); b.setContentDescription(name + (auto ? ", auto" : ", manual")); b.setTextSize(16); b.setMinHeight(px(48)); b.setMinimumHeight(px(48)); LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-2, -2); p.leftMargin = px(8); r.addView(b, p); }
+        add(r, top); add(roomNote[k] = words(autoNote, 14, SOFT, false), 8);
+        from[k] = box.getChildCount(); bright("Level", note, dim, 12); to[k] = box.getChildCount(); picks(dim);
     }
-    void picks() {
-        boolean room = s.room(); roomNote.setVisibility(room ? View.VISIBLE : View.GONE); for (int i = from; i < to; i++) box.getChildAt(i).setVisibility(room ? View.GONE : View.VISIBLE);
-        for (int i = 0; i < 2; i++) { boolean on = room == (i == 0); GradientDrawable g = new GradientDrawable(); g.setColor(on ? AMB : 0xFF000000); g.setStroke(px(1.5f), on ? AMB : EDGE); pick[i].setBackground(new RippleDrawable(ColorStateList.valueOf(0x44FFFFFF), g, null)); pick[i].setTextColor(on ? 0xFF1A0F00 : INK); pick[i].setSelected(on); }
+    void picks(boolean dim) {
+        int k = dim ? 1 : 0; boolean room = s.room(dim); roomNote[k].setVisibility(room ? View.VISIBLE : View.GONE); for (int i = from[k]; i < to[k]; i++) box.getChildAt(i).setVisibility(room ? View.GONE : View.VISIBLE);
+        for (int i = 0; i < 2; i++) { boolean on = room == (i == 0); GradientDrawable g = new GradientDrawable(); g.setColor(on ? AMB : 0xFF000000); g.setStroke(px(1.5f), on ? AMB : EDGE); pick[k][i].setBackground(new RippleDrawable(ColorStateList.valueOf(0x44FFFFFF), g, null)); pick[k][i].setTextColor(on ? 0xFF1A0F00 : INK); pick[k][i].setSelected(on); }
     }
     Button button(String t, boolean solid, int col, View.OnClickListener l) {
         Button b = new Button(this); b.setText(t); b.setAllCaps(false); b.setTextSize(18); b.setTypeface(Typeface.create("sans-serif-medium", 0)); b.setTextColor(solid ? 0xFF1A0F00 : col); GradientDrawable g = new GradientDrawable(); if (solid) g.setColor(col); else { g.setColor(0xFF000000); g.setStroke(px(2), col); }
@@ -64,7 +65,8 @@ public class SetupActivity extends Activity {
         ScrollView sv = new ScrollView(this); sv.setBackgroundColor(0xFF000000); sv.setClipToPadding(false); sv.addView(mid); setContentView(sv); getWindow().setDecorFitsSystemWindows(false);
         sv.setOnApplyWindowInsetsListener((v, i) -> { Insets n = i.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout()); v.setPadding(n.left, n.top + px(20), n.right, n.bottom + px(24)); return i; });
         add(new Title(), 0); head("Charging screen", 24); LinearLayout r = new LinearLayout(this); LinearLayout.LayoutParams a = new LinearLayout.LayoutParams(0, -2, 1), b = new LinearLayout.LayoutParams(0, -2, 1); b.leftMargin = px(16); r.addView(card(0, "Panels", R.drawable.thumb_panels), a); r.addView(card(1, "Ring", R.drawable.thumb_ring), b); add(r, 14); marks();
-        head("Brightness", 28); bright("When plugged in", "How bright it is at first", false, 12); dimming();
+        head("Brightness", 28); level(false, "When plugged in", "Brighter in a bright room, softer in a dark one", "How bright it is at first", 12);
+        level(true, "After dimming", "Follows the light in the room, like the always-on display", "How bright it stays while charging", 20);
         int now = 0; for (int i = 0; i < Prefs.AFTER.length; i++) if (Prefs.AFTER[i] == s.after()) now = i;
         slider("Dim after", "From 5 seconds to 5 minutes, or never", Prefs.AFTER.length - 1, now, 20, i -> Prefs.afterLabel(Prefs.AFTER[i]), i -> s.s.edit().putInt("after", Prefs.AFTER[i]).apply(), null);
         add(button("Try it now", true, AMB, v -> startActivity(new Intent(this, ShowActivity.class))), 32); add(button("Turn on in Android settings", false, LIME, v -> settings()), 14); state = words("", 14, SOFT, false); state.setGravity(Gravity.CENTER); add(state, 16);

@@ -11,7 +11,10 @@ class Prefs {
     /** also open while Android Auto is connected */
     boolean car() { return s.getBoolean("car", false); }
     /** dim to the room's light instead of a fixed level */
-    boolean room() { return s.getBoolean("room", false); }
+    boolean room() { return room(true); }
+    /** the same for the bright level when plugged in */
+    boolean room(boolean dim) { return s.getBoolean(dim ? "room" : "roomFull", false); }
+    void room(boolean dim, boolean on) { s.edit().putBoolean(dim ? "room" : "roomFull", on).apply(); }
     /** nits to window brightness and back; phones that weren't measured are treated as 1000 nits at the top */
     static float ofNits(float n) { return Math.max(0, Math.min(1, (n - 2) / (known() ? scale() : 1000))); }
     float fullNits() { return light(false) * (known() ? scale() : 1000) + 2; }

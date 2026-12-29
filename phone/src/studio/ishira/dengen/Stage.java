@@ -6,9 +6,11 @@ class Stage {
     final Handler h = new Handler(Looper.getMainLooper());
     Room room;
     void run(Prefs s, PhoneView v, long wait, Consumer<Float> light) {
-        stop(); long after = s.after() * 1000L; h.postDelayed(() -> light.accept(s.light(false)), wait);
+        stop(); long after = s.after() * 1000L; boolean can = Room.has(v.getContext()), auto = can && s.room(false);
+        h.postDelayed(() -> { if (auto) { light.accept(Prefs.ofNits(Room.last)); room = new Room(v.getContext(), n -> light.accept(Prefs.ofNits(n))); room.start(Room.last, 1e6f, true); } else light.accept(s.light(false)); }, wait);
         if (after > 0) h.postDelayed(() -> {
-            if (s.room() && Room.has(v.getContext())) { room = new Room(v.getContext(), n -> light.accept(Prefs.ofNits(n))); room.start(s.fullNits(), s.fullNits()); return; }
+            float now = room != null ? room.now : s.fullNits(); if (room != null) { room.stop(); room = null; }
+            if (can && s.room(true)) { room = new Room(v.getContext(), n -> light.accept(Prefs.ofNits(n))); room.start(now, auto ? 1e6f : now, false); return; }
             light.accept(s.light(true)); android.util.Log.i(PhoneView.TAG, "dim " + s.light(true)); }, Math.max(after, wait + 100));
         h.postDelayed(() -> v.dim = true, after > 0 ? Math.min(after, CALM) : CALM);
     }

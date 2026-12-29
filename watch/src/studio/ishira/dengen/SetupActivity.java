@@ -27,7 +27,7 @@ public class SetupActivity extends Activity {
         r.addView(b[0], new LinearLayout.LayoutParams(px(48), px(48))); r.addView(v, new LinearLayout.LayoutParams(0, -2, 1)); r.addView(b[1], new LinearLayout.LayoutParams(px(48), px(48))); add(r, 4); go.accept(0);
     }
     void bright(String name, boolean dim) {
-        int[] all = Prefs.steps(dim); if (dim && !Room.has(this)) all = java.util.Arrays.copyOfRange(all, 1, all.length);      // no light sensor, no Auto
+        int[] all = Prefs.steps(dim); if (!Room.has(this)) all = java.util.Arrays.copyOfRange(all, 1, all.length);      // no light sensor, no Auto
         stepper(name, all, s.amount(dim), Prefs::label, n -> { s.amount(dim, n); if (n == 0) { h.removeCallbacksAndMessages(null); light(WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE); } else sample(s.light(dim)); });
         if (dim && all[0] == 0) add(words("Auto follows the light in the room", 13, SOFT, false), 4);
     }
