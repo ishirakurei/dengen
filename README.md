@@ -58,6 +58,6 @@ These make test copies signed with Android's debug key. `release.sh` makes the s
 
 ## Status
 
-Early test version, 0.2. Tested on a Pixel 9 Pro XL and a Pixel Watch 4 with simulated charging, and on emulated Android 12 and 17 phones. The Android Auto part has only been tested with a pretend connection, not yet in a car. It has not been tried on Samsung or other brands.
+Early test version, 0.2. The charging screens were tested on a Pixel 9 Pro XL and a Pixel Watch 4 with simulated charging in version 0.1. Version 0.2 was tested on emulated phones. The Android Auto part has only been tested with a pretend connection, not yet in a car. It has not been tried on Samsung or other brands.
 
 © 2026 ishira Studio. All rights reserved.
