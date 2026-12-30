@@ -1,6 +1,6 @@
 # Dengen
 
-A charging screen for Android phones and Wear OS watches, and a desktop for Macs. Dengen (電源) is Japanese for "power source".
+A charging screen for Android phones and Wear OS watches, and a desktop for Macs and Windows PCs. Dengen (電源) is Japanese for "power source".
 
 It shows the battery level with decimals, the time left until full, and the clock, in glowing segment digits on true black. It starts bright, then dims so it can stay on all night.
 
@@ -11,6 +11,8 @@ It shows the battery level with decimals, the time left until full, and the cloc
 ![Dengen on a watch](docs/watch.png)
 
 ![Dengen on a Mac](docs/mac.png)
+
+![Dengen on a Windows PC](docs/windows.png)
 
 ## What you can change on the phone and watch
 
@@ -58,6 +60,27 @@ Click the bolt icon in the menu bar, or press **Control + Option + D**, for the 
 
 To remove it, turn off **Open at login**, quit Dengen and move it to the Trash.
 
+## Windows (Windows 11)
+
+Dengen for Windows puts the clock, a ring, system status, weather, uptime and busiest apps on your desktop, with a screen saver and a small control panel. The ring shows the battery on a laptop, and how hard the processor is working on a PC without one.
+
+1. Download **Dengen-windows-0.1.zip** from the [Windows test release](../../releases/tag/windows-v0.1). Right-click it, choose **Extract All**, and keep the folder somewhere permanent.
+2. Open **Dengen.exe** in that folder. There is nothing to install, and it needs no administrator rights.
+3. Dengen isn't signed, so Windows will probably show "Windows protected your PC". If you want to run it, click **More info**, then **Run anyway**. On PCs with **Smart App Control** turned on, Windows blocks it completely, and Dengen can't be used there.
+4. For the weather, click **SET CITY** on the weather panel. You can skip this.
+
+Click the icon by the clock (look behind the **^** arrow if you don't see it), or press **Ctrl + Alt + D**, for the control panel. Right-click the icon for the settings:
+
+- **Black background:** covers your wallpaper with black. Turn it off to see your own wallpaper
+- **Right side panels**
+- **Screen saver** and how long to wait before it starts
+- **Low battery alert,** on laptops only
+- **Weather city** and **Open at sign-in**
+
+The processor temperature only shows while MSI Afterburner is running. Without it, that box is left out.
+
+To remove it, turn off **Open at sign-in**, choose **Quit Dengen** and delete the folder.
+
 ## Support
 
 Dengen is free, with no ads. If you enjoy it on your desk or nightstand, a tip helps ishira Studio make more like it.
@@ -70,7 +93,7 @@ Dengen is free, with no ads. If you enjoy it on your desk or nightstand, a tip h
 
 **Phone and watch:** Dengen has no internet permission. It collects nothing and sends nothing.
 
-**Mac:** Dengen collects nothing. If you choose a weather city, it sends the city name you search for, and then that city's position, to [open-meteo.com](https://open-meteo.com) to get the weather. Without a city it sends nothing.
+**Mac and Windows:** Dengen collects nothing. If you choose a weather city, it sends the city name you search for, and then that city's position, to [open-meteo.com](https://open-meteo.com) to get the weather. Without a city it sends nothing.
 
 ## Building
 
@@ -83,6 +106,8 @@ watch/build.sh
 
 For the Mac app you only need Apple's command line tools: `mac/build.sh`
 
+For the Windows app you only need Windows itself: see [windows/BUILDING.txt](windows/BUILDING.txt)
+
 The phone and watch scripts make test copies signed with Android's debug key. `release.sh` makes the signed copies and needs the private key, which is not in this project.
 
 ## Status
@@ -90,5 +115,9 @@ The phone and watch scripts make test copies signed with Android's debug key. `r
 **Phone and watch:** early test version, 0.4. The charging screens and Auto dimming were tested on a Pixel 9 Pro XL and a Pixel Watch 4 with simulated charging. The Android Auto part has only been tested with a pretend connection, not yet in a car. It has not been tried on Samsung or other brands.
 
 **Mac:** first test version, 0.1. Tested on one Apple silicon MacBook. It is built for Intel Macs too, but has not been tried on one, or on older versions of macOS.
+
+**Windows:** first test version, 0.1. Tested on one Windows 11 desktop PC with an NVIDIA graphics card. It has not been tried on a real laptop, on Windows 10, with AMD or Intel graphics, or with several screens.
+
+The Japanese characters in the Windows app come from Noto Serif JP, under the [SIL Open Font License](windows/licences/NotoSerifJP-OFL.txt).
 
 © 2026 ishira Studio. All rights reserved.

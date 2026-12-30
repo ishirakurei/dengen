@@ -1,0 +1,5 @@
+*.exe
+settings.txt
+weather.json
+errors.txt
+pictures/

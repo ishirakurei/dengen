@@ -1,0 +1,11 @@
+BUILDING DENGEN FOR WINDOWS
+
+In PowerShell, in this folder:
+  powershell -ExecutionPolicy Bypass -File build.ps1
+It uses the C# compiler that is part of Windows and makes Dengen.exe. Nothing to install.
+
+Only when the Japanese text changes: download NotoSerifJP-Black.otf from https://github.com/notofonts/noto-cjk and run
+  tools\make-kanji.ps1 -Font <full path to the font>
+
+Public pictures with made-up apps and weather:
+  Dengen.exe --sample --pictures <folder>
