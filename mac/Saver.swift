@@ -19,7 +19,7 @@ final class SaverFace: BatteryFace {
             if u == "C" { c.setStrokeColor(AMB.cgColor); c.setLineWidth(2.4); c.strokeEllipse(in: CGRect(x: x + 164, y: 538, width: 9, height: 9)) } }
         let col = low ? RED : LIME; p.box(CGRect(x: L, y: 608, width: 510, height: 60), col, 1.6)
         if b.plugged && !b.charging { p.kanji("充電回数", L + 14, 647, 25, col); p.text("CYCLES", L + 134, 629, 16, col); p.clock("\(b.cycles)", R - 14, 622, 18, 32, 4.2, 24.5, col, right: true) }
-        else { p.kanji(b.charging ? "満充電まで" : "活動限界まで", L + 14, 647, 25, col); p.clock(b.minutes > 0 ? String(format: "%d:%02d", min(99, b.minutes / 60), b.minutes % 60) : "-:--", R - 14, 622, 18, 32, 4.2, 24.5, col, right: true) }
+        else { p.kanji(b.charging ? "満充電まで" : "残り時間", L + 14, 647, 25, col); p.clock(b.minutes > 0 ? String(format: "%d:%02d", min(99, b.minutes / 60), b.minutes % 60) : "-:--", R - 14, 622, 18, 32, 4.2, 24.5, col, right: true) }
         for (i, r) in [("演算", "CPU", S.cpu), ("記憶", "MEMORY", S.mem)].enumerated() { let y = 696 + CGFloat(i) * 62; p.kanji(r.0, L, y + 20, 21, AMB); p.text(r.1, L + 54, y + 4, 15, AMB); p.text("\(Int(r.2 * 100 + 0.5))", R - 26, y + 1, 20, AMB, 2)
             c.setFillColor(AMB.cgColor); p.dot(R - 21, y + 2, 4.4); p.dot(R - 9, y + 16, 4.4); p.poly(R - 22, y + 1, 0, [0,20, 2.4,20, 18,0, 15.6,0]); p.blocks(L, y + 30, 513, 14, r.2, ORANGE) }
     }

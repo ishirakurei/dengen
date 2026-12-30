@@ -64,7 +64,7 @@ class BatteryFace: Face {
         let y: CGFloat = 368; p.box(CGRect(x: 20, y: y, width: 260, height: 32), LIME, 1.2)
         let tm = b.minutes > 0 ? String(format: "%d:%02d", min(99, b.minutes / 60), b.minutes % 60) : "-:--", col = low ? RED : LIME
         if full || (b.plugged && !b.charging) { p.kanji("充電回数", 31, y + 22, 15, LIME); p.text("CYCLES", 108, y + 11.5, 9.5, LIME); p.clock("\(b.cycles)", 270, y + 7.5, 9.6, 17, 2.2, 13, LIME, right: true) }
-        else { p.kanji(b.charging ? "満充電まで" : "活動限界まで", 31, y + 22, 15, col); p.clock(tm, 270, y + 7.5, 9.6, 17, 2.2, 13, col, right: true) }
+        else { p.kanji(b.charging ? "満充電まで" : "残り時間", 31, y + 22, 15, col); p.clock(tm, 270, y + 7.5, 9.6, 17, 2.2, 13, col, right: true) }
     }
 }
 final class SystemFace: Face {

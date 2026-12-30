@@ -45,7 +45,7 @@ Watches have no setting that lets an app open by itself. You can allow it with o
 
 Dengen for Mac puts the clock, battery ring, system status, weather, uptime and busiest apps on your desktop. It also has a screen saver, a low battery warning and a small control panel.
 
-1. Download **Dengen-mac-0.1.zip** from the [Mac test release](../../releases/tag/mac-v0.1), open it, and move **Dengen** to your Applications folder.
+1. Download **Dengen-mac-0.1.1.zip** from the [Mac test release](../../releases/tag/mac-v0.1.1), open it, and move **Dengen** to your Applications folder.
 2. Open Dengen. macOS says it can't check the app, because it isn't registered with Apple. Close that message.
 3. Open **System Settings > Privacy & Security**, scroll down, click **Open Anyway** next to Dengen, and confirm.
 4. Dengen asks for a city for the weather. You can skip this.
@@ -114,7 +114,7 @@ The phone and watch scripts make test copies signed with Android's debug key. `r
 
 **Phone and watch:** early test version, 0.4. The charging screens and Auto dimming were tested on a Pixel 9 Pro XL and a Pixel Watch 4 with simulated charging. The Android Auto part has only been tested with a pretend connection, not yet in a car. It has not been tried on Samsung or other brands.
 
-**Mac:** first test version, 0.1. Tested on one Apple silicon MacBook. It is built for Intel Macs too, but has not been tried on one, or on older versions of macOS.
+**Mac:** early test version, 0.1.1. Tested on one Apple silicon MacBook. It is built for Intel Macs too, but has not been tried on one, or on older versions of macOS.
 
 **Windows:** first test version, 0.1. Tested on one Windows 11 desktop PC with an NVIDIA graphics card. It has not been tried on a real laptop, on Windows 10, with AMD or Intel graphics, or with several screens.
 

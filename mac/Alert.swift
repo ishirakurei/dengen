@@ -1,5 +1,5 @@
 import AppKit
-/** 活動限界まで: once per discharge at 10%, closes on a click or when the charger is connected. */
+/** Low battery warning: once per discharge at 10%, closes on a click or when the charger is connected. */
 final class AlertFace: Face {
     override var zoom: CGFloat { 1 }
     var ends = 0.0, est = -1
@@ -13,7 +13,7 @@ final class AlertFace: Face {
     override func mouseDown(with e: NSEvent) { click?() }
     override func paint(_ p: Pen) { let c = p.c; c.setFillColor(NSColor(white: 0, alpha: 0.6).cgColor); c.fill(bounds); let w: CGFloat = 700, h: CGFloat = 420, x = (bounds.width - w) / 2, y = (bounds.height - h) / 2, b = S.bat
         c.setFillColor(.black); c.fill(CGRect(x: x, y: y, width: w, height: h)); p.stripes(CGRect(x: x, y: y, width: w, height: 26), RED); p.stripes(CGRect(x: x, y: y + h - 26, width: w, height: 26), RED); p.box(CGRect(x: x, y: y, width: w, height: h), RED, 3)
-        p.kanji("活動限界まで", x + 36, y + 92, 44, RED); p.text("POWER LIMIT", x + w - 36, y + 66, 21, AMB, 2); let t = left
+        p.kanji("残り時間", x + 36, y + 92, 44, RED); p.text("TIME LEFT", x + w - 36, y + 66, 21, AMB, 2); let t = left
         if t >= 3600 { p.clock(String(format: "%d:%02d:%02d", min(9, t / 3600), t / 60 % 60, t % 60), x + w / 2, y + 128, 74, 138, 16.5, 98, RED) }
         else { let s = t < 0 ? "--:--" : String(format: "%02d:%02d", t / 60, t % 60); p.clock(s, x + w / 2 - (s.first == "1" ? 26 : 0), y + 122, 88, 150, 19, 116, RED) }
         p.box(CGRect(x: x + 36, y: y + 302, width: 306, height: 44), RED, 2); p.kanji("内部電源", x + 48, y + 333, 25, RED); p.text("INTERNAL", x + 158, y + 316, 16, AMB); p.stripes(CGRect(x: x + 262, y: y + 308, width: 74, height: 32), RED)
