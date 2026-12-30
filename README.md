@@ -4,6 +4,8 @@ A charging screen for Android phones and Wear OS watches, and a desktop for Macs
 
 It shows the battery level with decimals, the time left until full, and the clock, in glowing segment digits on true black. It starts bright, then dims so it can stay on all night.
 
+![Dengen on a phone, a watch and a Mac](docs/devices.png)
+
 ![Dengen on a phone](docs/phone.png)
 
 ![Dengen on a watch](docs/watch.png)
