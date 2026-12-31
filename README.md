@@ -29,6 +29,8 @@ Brightness is shown in nits on the devices it has been measured on (Pixel 9 Pro 
 2. Open Dengen, tap **Turn on in Android settings** and choose Dengen as the screen saver.
 3. Charge the phone and let the screen turn off. Touch the screen to close it.
 
+**Samsung and others:** some phones only start a screen saver when the screen turns off by itself. Tap **Turn on** under "Open right away" in Dengen and allow it to display over other apps. It then also opens when you plug in or press the power button while charging. It stays off when the front of the phone is covered, like in a pocket.
+
 **Android Auto:** Android blocks screen savers while Android Auto is connected. Tap **Turn on for Android Auto** in Dengen and allow it to display over other apps. It then opens when the phone is charging and locked in the car.
 
 If Android shows that permission as **Disabled**, which it does for apps downloaded outside Google Play: tap it once and close the message, open **App info** for Dengen, tap the three dots at the top, choose **Allow restricted settings**, then try again.
@@ -112,7 +114,7 @@ The phone and watch scripts make test copies signed with Android's debug key. `r
 
 ## Status
 
-**Phone and watch:** early test version, phone 0.5 and watch 0.4. The charging screens and Auto dimming were tested on a Pixel 9 Pro XL and a Pixel Watch 4 with simulated charging. In the car, Dengen 0.5 uses a fix that worked with real Android Auto in another ishira Studio app. Dengen itself has only been tested with a pretend car connection. It has not been tried on Samsung or other brands.
+**Phone and watch:** early test version, phone 0.6 and watch 0.4. The charging screens and Auto dimming were tested on a Pixel 9 Pro XL and a Pixel Watch 4 with simulated charging. In the car, Dengen 0.5 uses a fix that worked with real Android Auto in another ishira Studio app. Dengen itself has only been tested with a pretend car connection. Samsung only starts a screen saver when the screen turns off by itself, so Dengen 0.6 adds "Open right away", which also opens it when you plug in or press the power button. That was tested on a Pixel 7 Pro with simulated charging. We have not tried it on a Samsung or other brands ourselves.
 
 **Mac:** early test version, 0.1.1. Tested on one Apple silicon MacBook. It is built for Intel Macs too, but has not been tried on one, or on older versions of macOS.
 

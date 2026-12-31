@@ -10,6 +10,8 @@ class Prefs {
     boolean ring() { return s.getBoolean("ring", false); }
     /** also open while Android Auto is connected */
     boolean car() { return s.getBoolean("car", false); }
+    /** also open on plugging in and on the power button, for phones that only start screen savers when the screen times out (Samsung) */
+    boolean now() { return s.getBoolean("now", false); }
     /** dim to the room's light instead of a fixed level */
     boolean room() { return room(true); }
     /** the same for the bright level when plugged in */
