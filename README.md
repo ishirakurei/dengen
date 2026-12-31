@@ -112,7 +112,7 @@ The phone and watch scripts make test copies signed with Android's debug key. `r
 
 ## Status
 
-**Phone and watch:** early test version, 0.4. The charging screens and Auto dimming were tested on a Pixel 9 Pro XL and a Pixel Watch 4 with simulated charging. The Android Auto part has only been tested with a pretend connection, not yet in a car. It has not been tried on Samsung or other brands.
+**Phone and watch:** early test version, phone 0.5 and watch 0.4. The charging screens and Auto dimming were tested on a Pixel 9 Pro XL and a Pixel Watch 4 with simulated charging. In the car, Dengen 0.5 uses a fix that worked with real Android Auto in another ishira Studio app. Dengen itself has only been tested with a pretend car connection. It has not been tried on Samsung or other brands.
 
 **Mac:** early test version, 0.1.1. Tested on one Apple silicon MacBook. It is built for Intel Macs too, but has not been tried on one, or on older versions of macOS.
 
